@@ -9,8 +9,10 @@ Works on a PS3 with HEN or CFW and RPCS3.
 
 ## Requirements
 
--A copy of **Suzumiya Haruhi no Tsuisou** (BLJS10109) 
+-A copy of **Suzumiya Haruhi no Tsuisou** (BLJS10109)
+
 -A Modded Playstation 3 with either HEN or CFW, for RPCS3 the latest release will work just fine
+
 -About 3 GB of free space
 
 ## How to install
