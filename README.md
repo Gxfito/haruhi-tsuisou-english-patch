@@ -1,7 +1,7 @@
 # The Reminiscences of Haruhi Suzumiya AI Translated English Patch
 
 An unofficial English fan translation of **Suzumiya Haruhi no Tsuisou** (涼宮ハルヒの追想) for Playstation 3 Japanese copy `BLJS10109`
-Works on a PS3 with HEN or CFW and on RPCS3.
+Works on a PS3 with HEN or CFW and RPCS3.
 
 ## Screenshots
 
