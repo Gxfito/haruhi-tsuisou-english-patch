@@ -1,28 +1,38 @@
-# The Reminiscences of Haruhi Suzumiya — English Patch
+# The Reminiscences of Haruhi Suzumiya AI Translated English Patch
 
-Unofficial English fan translation of **Suzumiya Haruhi no Tsuisou** (涼宮ハルヒの追想), PS3, Japan, `BLJS10109`, version 01.02.
+An unofficial English fan translation of **Suzumiya Haruhi no Tsuisou** (涼宮ハルヒの追想) for Playstation 3 Japanese copy `BLJS10109`
 Works on a PS3 with HEN or CFW and on RPCS3.
+
+## Screenshots
+
+
+
+## Requirements
+
+-A copy of **Suzumiya Haruhi no Tsuisou** (BLJS10109) 
+-A Modded Playstation 3 with either HEN or CFW, for RPCS3 the latest release will work just fine
+-About 3 GB of free space
 
 ## How to install
 
-1. Download the latest release and unzip it.
+1. Download the latest .zip on Releases and unzip it.
 2. Open `HaruhiPatcher.exe`.
-3. Choose your game folder (the one that contains `PS3_GAME`), or drag it onto the window.
+3. Choose your game folder (the one that contains `PS3_GAME`), or drag it onto the window itself.
 4. Press **PATCH THE GAME!**
 
-The patcher checks that your files are the original Japanese ones, writes the English files and checks them again.
+The patcher checks that your files are the original Japanese ones and writes the English files then checks them again.
 Your Japanese files are kept in `_Japanese_original_files` inside the game folder, so **Undo patch** can put them back.
 
-You need an extracted copy of the game (a folder with `PS3_GAME`, not an `.iso`) and about 3 GB of free space.
+You need an extracted copy of the game (a folder with `PS3_GAME`, not an `.iso`)
 Windows may show a SmartScreen warning because the program is not signed: choose *More info → Run anyway*.
 
 ## What is translated
 
-The full story and choices, menus, names, hint mails, items, the extras gallery, Endless mode, Yuki's 365 Days,
-clock mode, images with text, logos and the game title.
+The full story and choices, menus, names, hint mails, items, the extras gallery, Endless mode, Yuki's 365 Days, dress up block breaker and images with text
 
-Fixes: condensed font and line wrapping so the English text fits, wider text in Endless mode, and a crash when
-changing Yuki's outfit in Yuki's 365 Days. The EBOOT is signed (NON-DRM), so it runs on HEN and CFW.
+## What ISN'T translated
+
+The main game title, trophies and whatever the AI missed, which should be none.
 
 ## For developers
 
@@ -40,6 +50,10 @@ python tools/make_patch.py "<original game folder>" "<translated game folder>" d
 The `.hpatch` file stores only the new data: anything that already exists in the original files is stored as a
 reference to it, so neither this repository nor the release contains the game. The format is described in
 `src/PatchFormat.cs`.
+
+## Imporntant Note
+
+This was fully Vibecoded with the help of ChatGPT and Claude, The AI translated the WHOLE game script, UI elements and edited the images with Japanese texto to English ones. I say this because the translation/localization might not be 100% accurate.
 
 ## Credits
 
