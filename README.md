@@ -5,7 +5,12 @@ Works on a PS3 with HEN or CFW and RPCS3.
 
 ## Screenshots
 
-
+| ![Title screen](screenshots/01-title-screen.webp) | ![Profile select](screenshots/02-select-profile.webp) |
+| --- | --- |
+| ![Main menu](screenshots/03-main-menu.webp) | ![Asahina's Guide](screenshots/04-asahinas-guide.webp) |
+| ![Story dialogue](screenshots/05-story-dialogue.webp) | ![Dialogue choices](screenshots/06-dialogue-choices.webp) |
+| ![Festival schedule](screenshots/07-festival-schedule.webp) | ![Hint mail](screenshots/08-hint-mail.webp) |
+| ![Endless mode](screenshots/09-endless-mode.webp) | ![Yuki's 365 Days](screenshots/10-yukis-365-days.webp) |
 
 ## Requirements
 
