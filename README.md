@@ -73,9 +73,9 @@ The main game title, trophies and whatever the AI missed, which should be none.
 python tools/make_patch.py "<original game folder>" "<translated game folder>" dist/Haruhi_Tsuisou_English.hpatch --version 1.0
 ```
 
-The `.hpatch` file stores only the new data: anything that already exists in the original files is stored as a
-reference to it, so neither this repository nor the release contains the game. The format is described in
-`src/PatchFormat.cs`.
+The `.hpatch` file stores the translated data: anything that already exists in the original files is stored as a
+reference to it. The exception is `EBOOT.BIN`, which is included whole (modified) because it is signed. The full game
+is not included, so you need your own copy. The format is described in `src/PatchFormat.cs`.
 
 ## Important Note
 
