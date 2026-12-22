@@ -77,7 +77,7 @@ The `.hpatch` file stores only the new data: anything that already exists in the
 reference to it, so neither this repository nor the release contains the game. The format is described in
 `src/PatchFormat.cs`.
 
-## Imporntant Note
+## Important Note
 
 This was fully Vibecoded with the help of ChatGPT and Claude, The AI translated the WHOLE game script, UI elements and edited the images with Japanese texto to English ones. I say this because the translation/localization might not be 100% accurate.
 
