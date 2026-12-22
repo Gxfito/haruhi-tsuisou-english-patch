@@ -9,7 +9,7 @@ out = sys.argv[1]
 SIZES = {'PARAM.SFO': 1000, 'USRDIR/EBOOT.BIN': 700001, 'USRDIR/envps3.dat': 5000,
          'USRDIR/first.dat': 3 << 20, 'USRDIR/resource.dat': 40 << 20}
 for rel, size in SIZES.items():
-    jp = bytearray(rnd.randbytes(size))
+    jp = bytearray(rnd.getrandbits(8 * size).to_bytes(size, "little"))
     if rel == 'PARAM.SFO':
         jp[100:109] = b'BLJS10109'
     en = bytearray(jp)

@@ -20,13 +20,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['ubuntu:24.04', 'debian:11', 'fedora:latest', 'archlinux:latest']
+        image: ['ubuntu:24.04', 'debian:12', 'python:3.6-slim', 'fedora:latest', 'archlinux:latest']
     steps:
       - uses: actions/checkout@v4
       - name: Test on ${{ matrix.image }}
         run: |
           docker run --rm -v "$PWD:/repo:ro" ${{ matrix.image }} bash -c '
-            (apt-get update && apt-get install -y python3 diffutils || dnf install -y python3 diffutils || pacman -Sy --noconfirm python diffutils) >/dev/null 2>&1
+            (command -v python3 || apt-get update && apt-get install -y python3 diffutils || dnf install -y python3 diffutils || pacman -Sy --noconfirm python diffutils) >/dev/null 2>&1
             . /etc/os-release; echo "$PRETTY_NAME"; python3 --version
             bash /repo/tests/test_linux.sh /tmp/t python'
   wine:
@@ -39,20 +39,21 @@ jobs:
         with: { name: exe, path: dist }
       - name: Install Wine and wine-mono
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends wine wine64 xvfb xauth imagemagick fonts-liberation >/dev/null
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -yq --no-install-recommends wine wine64 wine32:i386 xvfb xauth imagemagick fonts-liberation >/dev/null
           wine --version
           sudo mkdir -p /usr/share/wine/mono
           curl -fsSL https://dl.winehq.org/wine/wine-mono/9.0.0/wine-mono-9.0.0-x86.tar.xz | sudo tar -xJ -C /usr/share/wine/mono
-          WINEDEBUG=-all xvfb-run -a wineboot -i
+          xvfb-run -a wineboot -i
       - name: Patch
         timeout-minutes: 8
-        run: WINEDEBUG=-all xvfb-run -a bash tests/test_linux.sh /tmp/t wine
+        run: xvfb-run -a bash tests/test_linux.sh /tmp/t wine
       - name: Picture of the window
         if: always()
         timeout-minutes: 3
         run: |
-          WINEDEBUG=-all xvfb-run -a -s "-screen 0 1100x900x24" bash -c 'wine /tmp/t/app/HaruhiPatcher.exe & sleep 20; import -window root window.png; wineserver -k' || true
+          xvfb-run -a -s "-screen 0 1100x900x24" bash -c 'wine /tmp/t/app/HaruhiPatcher.exe & sleep 20; import -window root window.png; wineserver -k' || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: window, path: window.png }
