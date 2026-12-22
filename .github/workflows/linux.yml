@@ -44,7 +44,7 @@ jobs:
           sudo apt-get install -yq --no-install-recommends wine wine64 wine32:i386 xvfb xauth imagemagick fonts-liberation >/dev/null
           wine --version
           sudo mkdir -p /usr/share/wine/mono
-          curl -fsSL https://dl.winehq.org/wine/wine-mono/9.0.0/wine-mono-9.0.0-x86.tar.xz | sudo tar -xJ -C /usr/share/wine/mono
+          curl -fsSL https://dl.winehq.org/wine/wine-mono/8.1.0/wine-mono-8.1.0-x86.tar.xz | sudo tar -xJ -C /usr/share/wine/mono
           xvfb-run -a wineboot -i
       - name: Patch
         timeout-minutes: 8

@@ -20,7 +20,7 @@ Works on a PS3 with HEN or CFW and RPCS3.
 
 -About 3 GB of free space
 
-## How to install
+## How to install on Windows
 
 1. Download the latest .zip on Releases and unzip it.
 2. Open `HaruhiPatcher.exe`.
@@ -32,6 +32,23 @@ Your Japanese files are kept in `_Japanese_original_files` inside the game folde
 
 You need an extracted copy of the game (a folder with `PS3_GAME`, not an `.iso`)
 Windows may show a SmartScreen warning because the program is not signed: choose *More info → Run anyway*.
+
+## How to install on Linux
+
+1. Download the latest .zip on Releases and unzip it.
+2. Open a terminal in that folder and run:
+
+```
+python3 haruhi_patcher_linux.py "/path/to/your/game folder"
+```
+
+Without a folder it asks you for one. To put the Japanese files back:
+
+```
+python3 haruhi_patcher_linux.py --restore "/path/to/your/game folder"
+```
+
+It only needs Python 3.6 or newer (most distros already have it) and does the same checks and backup as the Windows version.
 
 ## What is translated
 
@@ -45,7 +62,9 @@ The main game title, trophies and whatever the AI missed, which should be none.
 
 | Path | What it is |
 | --- | --- |
-| `src/` | The patcher (C# 5, WinForms, .NET Framework 4) |
+| `src/` | The Windows patcher (C# 5, WinForms, .NET Framework 4) |
+| `linux/` | The Linux patcher (Python 3, no extra packages) |
+| `tests/` | Linux test with a small fake game, run by GitHub Actions |
 | `assets/logo.png` | Title logo shown in the patcher (embedded in the exe) |
 | `build.bat` | Builds `dist/HaruhiPatcher.exe` with the `csc.exe` that ships with Windows |
 | `tools/make_patch.py` | Builds the `.hpatch` file from an original and a translated game folder |
